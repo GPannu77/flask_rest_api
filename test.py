@@ -2,15 +2,6 @@ import requests
 
 BASE = "http://127.0.0.1:5000/"
 
-data = [{"name": "How to walk a dog", "views": 15000, "likes": 70},
-        {"name": "How to make REST API", "views": 100000, "likes": 5500},
-        {"name": "John2", "views": 10000, "likes": 2000}]
 
-for i in range(len(data)):
-    response = requests.put(BASE + "video/" + str(i), data[i])
-    print(response.json())
-
-
-input()
-response = requests.get(BASE + "video/2")
+response = requests.patch(BASE + "video/2", {"views": 250000, "likes": 2400})
 print(response.json())
