@@ -7,10 +7,22 @@ api = Api(app)
 app.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///database.db'
 db = SQLAlchemy(app)
 
+class VideoModel(db.model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    views = db.Column(db.Integer, nullable=False)
+    likes = db.Column(db.Integer, nullable=False)
+    
+    def __repr__(self):
+        return f"Video(name = {self.name}, views = {self.views}, likes = {self.likes})"
+    
+with app.app_context():
+    db.create_all()
+
 video_put_args = reqparse.RequestParser()
 video_put_args.add_argument("name", type=str, help="Name of the video", required=True)
 video_put_args.add_argument("views", type=int, help="Views of the video", required=True)
-video_put_args.add_argument("likes", type=str, help="Likes on the video", required=True)
+video_put_args.add_argument("likes", type=int, help="Likes on the video", required=True)
 
 videos = {}
 
@@ -25,6 +37,7 @@ def abort_if_video_id_exist(video_id):
     
 class Video(Resource):
     def get(self, video_id):
+        abort_if_video_id_doesnt_exist(video_id)
         return videos[video_id]
     
     def put(self, video_id):
